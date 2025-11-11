@@ -1,0 +1,6 @@
+$body = @{
+    raw_dir = ".\data\raw\sales\2022-08-09"
+    stg_dir = ".\data\stg\sales\2022-08-09"
+} | ConvertTo-Json
+
+Invoke-RestMethod -Uri "http://127.0.0.1:5052/" -Method POST -ContentType "application/json" -Body $body
